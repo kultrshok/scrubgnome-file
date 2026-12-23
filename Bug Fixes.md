@@ -2,6 +2,10 @@
 
 *What got fixed, and anything still known to bite.*
 
+## v1.0.1 (2026-12-22)
+
+**Fixed: hidden label in the Twig picture.** The app's own picture carried a hidden content label (C2PA metadata). It's gone, and the picture looks the same.
+
 ## v1.0 (2026-11-14)
 
 **Fixed: iPhone M4A/MP4 audio could fail with "Something survived the scrub: Other tags"**
