@@ -60,7 +60,7 @@ After scrubbing, Twig re-scans every clean copy and refuses to save it if anythi
 
 ## iPhone / web version
 
-1. Open the web app's address in Safari (published from this repo via GitHub Pages once the repo is public;
+1. Open **https://kultrshok.github.io/scrubgnome-file/** in Safari (published from this repo via GitHub Pages;
    see `.github/workflows/pages.yml`).
 2. Tap **Share → Add to Home Screen**. Twig gets his own icon and works offline after the first visit.
 3. **Pick files** → **Scrub all** → **Save / share** → **Save to Files**.
