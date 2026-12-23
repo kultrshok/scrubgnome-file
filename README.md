@@ -1,32 +1,31 @@
 # Scrubgnome-File
 
-Scrubgnome-File removes hidden metadata from documents, PDFs and audio before they are sent. It is the document application of the Scrubgnome family: [Scrubgnome](https://github.com/kultrshok/scrubgnome) (desktop), [Scrubgnome-Face](https://github.com/kultrshok/scrubgnome-face) (photos) and [Scrubgnome Away from Home](https://github.com/kultrshok/scrubgnome-afh) (video).
+*Twig's paperwork edition. Wipe the hidden diary out of your documents, PDFs and music before you send them.*
 
-1. **Pick** one or more files, or share them to "Scrub with Twig".
-2. **Review** what each discloses: identity, location, time, software and hidden extras.
-3. **Scrub & save** clean copies (`Download/Scrubgnome/` on Android). Names containing a date are replaced with random names.
-4. **Share or upload** the clean copies.
+> "Great gears! That document is gossiping about who wrote it, where it was saved and which printer it met. Hand it over." — Twig
 
-| Edition | Description |
-|---|---|
-| Android app | A shell around the web application, with no internet permission |
-| Web version (`web/`) | iPhone and other browsers; works offline once added to the home screen; its security policy blocks sending data |
+Scrubgnome-File is the document member of the Scrubgnome family, alongside desktop
+[Scrubgnome](https://github.com/kultrshok/scrubgnome), the photo app
+[Scrubgnome-Face](https://github.com/kultrshok/scrubgnome-face) and the video app
+[Scrubgnome Away from Home](https://github.com/kultrshok/scrubgnome-afh). It does one job well:
 
-See also the [FAQ](FAQ.md) and [Bug Fixes](Bug%20Fixes.md).
+1. **Pick** files (or *Share* them to "Scrub with Twig" from another app). One or a whole batch.
+2. **See** what each one is leaking, in plain words: who, where, when, what with, and hidden extras.
+3. **Scrub & save** clean copies (`Download/Scrubgnome/` on Android). Names that contain a date get a random one.
+4. **Share / upload** the clean copies.
 
-## Contents
+**Two flavours, one brain:**
+- **Android app**: install the APK. It's a thin shell around the web app below, with **no internet permission at all**.
+- **Web version for iPhone / any browser** (`web/`): open it in Safari, tap *Share → Add to Home Screen*, and it
+  works like an app, even offline. The page's security policy forbids it from sending data anywhere.
 
-- [Removed data](#removed-data)
-- [PDF handling](#pdf-handling)
-- [Android installation](#android-installation)
-- [iPhone and web version](#iphone-and-web-version)
-- [Building](#building)
-- [Project layout](#project-layout)
-- [License](#license)
+**Questions or problems?** See the [FAQ](FAQ.md) and [Bug Fixes](Bug%20Fixes.md).
 
-## Removed data
+---
 
-| File type | Removed |
+## What gets removed
+
+| File type | What Twig wipes |
 |---|---|
 | **Word, Excel, PowerPoint** | author, "last modified by", company, manager, editing time, template and save-folder paths (often containing your Windows user name), account e-mails, printer names, preview thumbnail, revision IDs that link drafts, and GPS/time in pasted photos |
 | **OpenDocument** (LibreOffice) | the same kinds of things: author, dates, editing time, printer, thumbnail, pasted photos |
@@ -36,48 +35,50 @@ See also the [FAQ](FAQ.md) and [Bug Fixes](Bug%20Fixes.md).
 | **MP3, M4A, FLAC, WAV, AIFF** | artist, dates, location, encoder, comments, cover art |
 | **Photos** | handed to Scrubgnome-Face's scrubber (GPS, time, phone, serials, thumbnails…) |
 
-**Retained:** comments and tracked changes; names on them become "Author" and dates are blanked. An e-book's title and author are content and are kept.
+**Kept on purpose:** comments and tracked changes stay in your document, but the names on them become
+"Author" and their dates are blanked. An e-book's own title and author are content, so they stay.
 
-Each clean copy is re-scanned and is not saved if any data remains.
+**PDFs are cleaned in place:** every hidden field is overwritten with a blank of exactly the same length, so
+nothing in the file moves and every page looks identical. If a PDF keeps personal fields in a compressed
+section that can't be edited that way (or is password-protected), Twig says so and won't save a half-clean
+copy. Desktop Scrubgnome rewrites those fully. Same for PDFs with older saved versions: their hidden fields
+are cleaned, but desktop Scrubgnome is the one that drops the old versions entirely.
 
-> [!NOTE]
-> Only hidden data is removed. Names in the text, signatures and logos remain.
+**Not on the phone yet:** OGG/Opus and WMA audio (desktop Scrubgnome does them). Videos go to Away from Home.
 
-**Not supported on the phone:** OGG/Opus and WMA audio (use desktop Scrubgnome). Videos are handled by Away from Home.
+**What it can't do:** it removes *hidden* information only. A name typed in the text, a signature, or a logo
+on the page is still there, so give it a once-over.
 
-## PDF handling
+After scrubbing, Twig re-scans every clean copy and refuses to save it if anything survived.
 
-PDFs are cleaned in place: each hidden field is overwritten with a blank of the same length, so page content and file structure are unchanged.
+## Install (no app store needed)
 
-> [!NOTE]
-> A password-protected PDF, or one with personal fields in a compressed section, is refused. In PDFs with earlier saved versions, the hidden fields are cleaned but the old versions remain. Desktop Scrubgnome rewrites both cases fully.
+1. Open the repo's **Actions** tab → newest green **Build APK** run → download **ScrubgnomeFile-apk** (a zip holding the APK).
+   Tagged versions also show up under **Releases**.
+2. Copy the APK to your phone and tap it. Android will ask you to allow installs from that app (Files/Chrome). Allow it once.
+3. Requires **Android 10 or newer** with an up-to-date Android System WebView (it updates through the Play Store).
 
-## Android installation
+## iPhone / web version
 
-Requires Android 10 or later with a current Android System WebView. No app store is needed.
+1. Open **https://kultrshok.github.io/scrubgnome-file/** in Safari (published from this repo via GitHub Pages;
+   see `.github/workflows/pages.yml`).
+2. Tap **Share → Add to Home Screen**. Twig gets his own icon and works offline after the first visit.
+3. **Pick files** → **Scrub all** → **Save / share** → **Save to Files**.
+Needs iOS 16.4 or newer (for the built-in zip support Office files use).
 
-1. Download the APK from **Releases**, or from **Actions** → newest successful **Build APK** run → **ScrubgnomeFile-apk** (a zip containing the APK).
-2. Copy it to the phone, open it and allow installation from that application once.
+## Build it yourself
 
-## iPhone and web version
+**Easiest:** push to GitHub and let Actions build it (see `.github/workflows/build-apk.yml`).
+Release signing uses the same four repo secrets as the other Scrubgnome apps (`SG_KEYSTORE_B64`,
+`SG_KEYSTORE_PASS`, `SG_KEY_ALIAS`, `SG_KEY_PASS`). Without them you get a debug APK.
 
-Requires iOS 16.4 or later.
+**Android Studio:** *File → Open* this folder, wait for Gradle sync, press ▶ with your phone plugged in.
 
-1. Open `https://kultrshok.github.io/scrubgnome-file/` in Safari.
-2. Select **Share → Add to Home Screen**.
-3. Select **Pick files**, **Scrub all**, **Save / share**, then **Save to Files**.
-
-## Building
-
-GitHub Actions builds the APK on push (`.github/workflows/build-apk.yml`). Release signing uses the repository secrets `SG_KEYSTORE_B64`, `SG_KEYSTORE_PASS`, `SG_KEY_ALIAS` and `SG_KEY_PASS`; without them a debug APK is built. In Android Studio, open the folder, wait for Gradle sync and run with a phone connected.
-
-The self-test requires Node 22+ and Python 3. It scrubs every sample in `tools/samples` and verifies the results independently. `tools/make_samples.py` regenerates the samples (fictitious identity; development tools listed inside).
-
-Shell:
-
-```bash
-bash tools/selftest.sh
+**Self-test** (Node 22+ and Python 3, nothing else):
 ```
+bash tools/selftest.sh     # scrub every sample in tools/samples, then verify independently
+```
+`tools/make_samples.py` regenerates the leaky samples (fake identity "Pat Example"; dev tools listed inside).
 
 ## Project layout
 
